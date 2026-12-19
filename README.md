@@ -1,5 +1,7 @@
 # PawLift Studio — Zero-Cost AI Fundraising Engine for PetFinder.my
 
+**Live Demo:** https://pawlift-studio.vercel.app/ · **Repository:** https://github.com/MIGHTYLUV/pawlift-studio
+
 Built for **PetFinder.my - AI Fur Good** (Kaggle Research Hackathon).
 
 **Target Awards:** Main Track ($35k) + Budget Deployment ($5k) + Community Engagement ($5k) + Premium Feature ($5k).
