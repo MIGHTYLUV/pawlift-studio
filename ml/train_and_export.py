@@ -45,12 +45,21 @@ SEED = 42
 np.random.seed(SEED)
 
 
+def _script_root() -> Path:
+    if "__file__" in globals():
+        return Path(__file__).resolve().parent.parent
+    cwd = Path.cwd()
+    if (cwd / "data").exists() or (cwd / "ml").exists():
+        return cwd
+    return cwd
+
+
 def resolve_data_roots() -> tuple[Path | None, Path | None]:
     """Locate adoption & pawpularity train.csv across Kaggle and local paths."""
     candidates = [
         Path("/kaggle/input/petfinder-ai-fur-good"),
         Path("/kaggle/input/competitions/petfinder-ai-fur-good"),
-        Path(__file__).resolve().parent.parent / "data",
+        _script_root() / "data",
     ]
     adopt_found: Path | None = None
     paw_found: Path | None = None
@@ -439,10 +448,14 @@ def main():
     import sys
     allow_partial = "--allow-partial" in sys.argv
     adopt_path, paw_path = resolve_data_roots()
-    out_root = Path(__file__).resolve().parent.parent
+    out_root = Path("/kaggle/working") if Path("/kaggle/working").exists() else _script_root()
     artifacts_dir = out_root / "ml" / "artifacts"
     artifacts_dir.mkdir(parents=True, exist_ok=True)
-    export_path = out_root / "app" / "public" / "models" / "pawlift_models.json"
+    export_path = (
+        out_root / "pawlift_models.json"
+        if Path("/kaggle/working").exists()
+        else out_root / "app" / "public" / "models" / "pawlift_models.json"
+    )
     export_path.parent.mkdir(parents=True, exist_ok=True)
 
     if paw_path is None:
