@@ -720,14 +720,19 @@ export function PawLiftStudio() {
         {/* Tab 4: Model Card & Unit Economics */}
         {tab === "economics" && bundle && (
           <div className="space-y-6">
-            <div className="grid gap-4 md:grid-cols-3">
+            <div className="grid gap-4 md:grid-cols-4">
               <div className="card p-5 space-y-1">
                 <p className="text-xs text-[#5c574f]">Monthly Hosting + Inference / 1k MAU</p>
                 <p className="font-display text-4xl text-[#1d5c48]">$0.00</p>
-                <p className="text-[11px] text-[#5c574f]">Static export + 5 KB client-side JSON weights.</p>
+                <p className="text-[11px] text-[#5c574f]">Static export + 13 KB client-side JSON weights.</p>
               </div>
               <div className="card p-5 space-y-1">
-                <p className="text-xs text-[#5c574f]">Pawpularity Validation (9,912 Real Photos)</p>
+                <p className="text-xs text-[#5c574f]">Long-Stay Risk (14,993 Real Pets)</p>
+                <p className="font-display text-4xl text-[#171614]">AUC 0.719</p>
+                <p className="text-[11px] text-[#5c574f]">Grouped CV (RescuerID) · PR-AUC 0.486 vs 0.280 base.</p>
+              </div>
+              <div className="card p-5 space-y-1">
+                <p className="text-xs text-[#5c574f]">Pawpularity (9,912 Real Photos)</p>
                 <p className="font-display text-4xl text-[#171614]">RMSE 20.59</p>
                 <p className="text-[11px] text-[#5c574f]">5-fold CV vs 20.59 mean baseline (honest null finding).</p>
               </div>

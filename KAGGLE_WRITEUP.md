@@ -14,12 +14,14 @@ PawLift connects three sustainable digital revenue loops inside one interface (a
 2. **Verified Community Match Pool ($5k Community Engagement):** Verified supporter shares unlock `$0.50` per valid event from a simulated Corporate Sponsor Match Pool. Every event passes through an in-browser anti-bot logistic detector before unlocking match dollars.
 3. **Rescuer & Owner Poster Studio ($5k Premium Feature):** Rescuers drop any pet photo to get an instant local pixel-quality check (lighting, contrast, Laplacian sharpness, framing), a ready-to-copy adoption bio, and a downloadable PNG fundraising poster (`$2.99` simulated HD Pack unlock for owners/creators).
 
-## Data Science & Validation Methodology (`notebook/pawlift_ml_pipeline.ipynb`)
-1. **Long-Stay Risk Model (`petfinder-adoption-prediction`, 14,993 rows):**
-   - Binary target: `long_stay = (AdoptionSpeed == 4)`.
-   - Validation: **5-fold `StratifiedGroupKFold` grouped by `RescuerID`** so no rescuer appears in both train and validation folds.
-   - Compares majority baseline, calibrated `LogisticRegression` (exported as browser JSON), and `HistGradientBoostingClassifier` benchmark across ROC-AUC, PR-AUC, Brier score, and log-loss, plus segment error analysis by pet `Type` and `Age`.
-   - *(Note: Run `notebook/pawlift_ml_pipeline.ipynb` directly on Kaggle to replace provisional local weights with full 14,993-row fitted weights.)*
+## Data Science & Validation Methodology (`https://www.kaggle.com/code/bhargavaluv/pawlift-studio-ml-pipeline`)
+1. **Long-Stay Risk Model (`petfinder-adoption-prediction`, 14,993 real rows, positive rate `27.97%`):**
+   - Binary target: `long_stay = (AdoptionSpeed == 4)` (100+ days unadopted).
+   - Validation: **5-fold `StratifiedGroupKFold` grouped by `RescuerID`** (zero rescuer leakage between train and validation folds).
+   - Majority Baseline: `ROC-AUC 0.4995`, `PR-AUC 0.2797`, `Brier 0.2016`, `LogLoss 0.5929`.
+   - **LogisticRegression (Exported Browser JSON, `13.16 KB`):** **`ROC-AUC 0.7185`**, **`PR-AUC 0.4861`**, `Brier 0.1777`, `LogLoss 0.5339`.
+   - **HistGradientBoosting Benchmark:** `ROC-AUC 0.7348`, `PR-AUC 0.4978`, `Brier 0.1739`, `LogLoss 0.5225`.
+   - Shipping the calibrated logistic model keeps inference at **`$0.00 / 1,000 MAU`** while retaining **97.8%** of the gradient-boosted tree's AUC (`0.7185` vs `0.7348`).
 2. **Pawpularity Photo-Composition Uplift (`petfinder-pawpularity-score`, 9,912 real photos):**
    - 5-fold CV comparing mean baseline (`RMSE 20.5919`, `MAE 15.4273`, `R² -0.0001`), Ridge (`RMSE 20.5941`, `MAE 15.4230`, `R² -0.0003`), and HistGradientBoosting (`RMSE 20.6015`, `MAE 15.4175`, `R² -0.0010`).
    - **Honest negative result:** The 12 binary composition flags alone carry near-zero predictive variance without pixel embeddings. Rather than pretending metadata flags alone predict virality, PawLift pairs them with **live browser Canvas pixel checks** (exposure, contrast, sharpness, framing).
