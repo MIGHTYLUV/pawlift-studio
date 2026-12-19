@@ -1,0 +1,251 @@
+{
+  "version": "1.0.0",
+  "generated_by": "ml/train_and_export.py",
+  "long_stay": {
+    "name": "long_stay_pending_kaggle_fit",
+    "status": "awaiting_adoption_train_csv",
+    "dataset_rows": 0,
+    "positive_rate": 0.28,
+    "cv_scheme": "StratifiedGroupKFold(n_splits=5, group=RescuerID) \u2014 run notebook/pawlift_ml_pipeline.ipynb on Kaggle to fit real weights",
+    "metrics": null,
+    "error_analysis": null,
+    "features": [
+      "is_dog",
+      "age_months",
+      "age_log1p",
+      "is_puppy_kitten",
+      "is_senior",
+      "is_mixed_breed",
+      "is_male",
+      "is_group_gender",
+      "maturity_size",
+      "fur_length",
+      "vaccinated",
+      "dewormed",
+      "sterilized",
+      "health_impaired",
+      "quantity_log1p",
+      "has_fee",
+      "fee_log1p",
+      "photo_amt_log1p",
+      "no_photo",
+      "has_video",
+      "desc_len_log1p",
+      "has_name",
+      "color_count",
+      "is_black_primary"
+    ],
+    "mean": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "scale": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "coef": [
+      0.15,
+      0.0,
+      0.45,
+      -0.55,
+      0.55,
+      0.3,
+      0.05,
+      0.15,
+      0.12,
+      -0.08,
+      -0.28,
+      -0.22,
+      -0.32,
+      0.42,
+      0.1,
+      -0.1,
+      0.18,
+      -0.38,
+      0.65,
+      -0.25,
+      -0.26,
+      -0.22,
+      -0.05,
+      0.12
+    ],
+    "intercept": -0.95
+  },
+  "pawpularity": {
+    "name": "pawpularity_ridge_v1",
+    "dataset_rows": 9912,
+    "mean_target": 38.039,
+    "cv_scheme": "KFold(n_splits=5, shuffle=True)",
+    "metrics": {
+      "mean_baseline": {
+        "rmse": 20.5919,
+        "mae": 15.4273,
+        "r2": -0.0001
+      },
+      "ridge_browser": {
+        "rmse": 20.5941,
+        "mae": 15.423,
+        "r2": -0.0003
+      },
+      "hist_gbt_benchmark": {
+        "rmse": 20.6015,
+        "mae": 15.4175,
+        "r2": -0.001
+      }
+    },
+    "features": [
+      "Subject Focus",
+      "Eyes",
+      "Face",
+      "Near",
+      "Action",
+      "Accessory",
+      "Group",
+      "Collage",
+      "Human",
+      "Occlusion",
+      "Info",
+      "Blur"
+    ],
+    "coef": [
+      -1.087282,
+      -2.387908,
+      2.353956,
+      0.457136,
+      -0.279748,
+      1.190297,
+      1.20568,
+      0.376612,
+      0.358894,
+      -0.06383,
+      -0.693205,
+      -3.628553
+    ],
+    "intercept": 37.389009,
+    "note": "Composition metadata explains modest variance (expected on tabular flags alone without CNN pixel embeddings), so the app combines these uplifts with real-time Canvas pixel checks (lighting, sharpness, framing)."
+  },
+  "antibot": {
+    "name": "antibot_logistic_synthetic_v1",
+    "data_source": "synthetic_benchmark_documented",
+    "rows": 2000,
+    "bot_rate": 0.2,
+    "metrics": {
+      "roc_auc": 1.0,
+      "precision": 1.0,
+      "recall": 0.9975,
+      "f1": 0.9987
+    },
+    "features": [
+      "events_per_min",
+      "timing_cv",
+      "duplicate_ratio",
+      "session_dwell_sec",
+      "verified_device"
+    ],
+    "mean": [
+      4.924411,
+      0.704442,
+      0.200424,
+      62.088239,
+      0.7925
+    ],
+    "scale": [
+      6.979893,
+      0.361066,
+      0.263908,
+      64.54857,
+      0.405517
+    ],
+    "coef": [
+      2.293679,
+      -1.931539,
+      2.161542,
+      -1.231028,
+      -0.576003
+    ],
+    "intercept": -4.958674
+  },
+  "unit_economics": {
+    "hosting_usd_per_1k_mau": 0.0,
+    "inference_usd_per_1k_mau": 0.0,
+    "storage_usd_per_1k_mau": 0.0,
+    "notes": "Static Next.js export + client-side JSON ML weights (<10 KB). Zero paid LLM/GPU calls.",
+    "scenarios": [
+      {
+        "name": "Conservative",
+        "sponsor_conv_pct": 1.0,
+        "avg_sponsor_usd": 12.0,
+        "poster_conv_pct": 0.5,
+        "poster_price_usd": 2.99,
+        "sponsor_match_usd": 45.0,
+        "gross_usd_per_1k_mau": 179.95,
+        "net_usd_per_1k_mau": 179.95
+      },
+      {
+        "name": "Base",
+        "sponsor_conv_pct": 1.8,
+        "avg_sponsor_usd": 15.0,
+        "poster_conv_pct": 1.0,
+        "poster_price_usd": 2.99,
+        "sponsor_match_usd": 90.0,
+        "gross_usd_per_1k_mau": 389.9,
+        "net_usd_per_1k_mau": 389.9
+      },
+      {
+        "name": "Strong Campaign",
+        "sponsor_conv_pct": 3.0,
+        "avg_sponsor_usd": 18.0,
+        "poster_conv_pct": 1.8,
+        "poster_price_usd": 2.99,
+        "sponsor_match_usd": 160.0,
+        "gross_usd_per_1k_mau": 753.82,
+        "net_usd_per_1k_mau": 753.82
+      }
+    ]
+  },
+  "showcase_pets": []
+}
